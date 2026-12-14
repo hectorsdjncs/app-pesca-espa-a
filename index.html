@@ -1,0 +1,1293 @@
+HTML
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PescaEspaña — Portada, Peces, Récords y Cuaderno</title>
+  <style>
+    :root {
+      --bg: #eef5f8;
+      --surface: #ffffff;
+      --surface-soft: #f6fafc;
+      --ink: #0c2334;
+      --muted: #526b7c;
+      --primary: #0b5c7a;
+      --primary-dark: #074158;
+      --primary-light: #e2f2f8;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --success: #0f766e;
+      --success-light: #ccfbf1;
+      --border: #d4e3eb;
+      --shadow: 0 10px 28px rgba(12, 35, 52, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+      cursor: pointer;
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), #1589b3);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+    }
+
+    .nav {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .nav-btn:hover {
+      color: var(--ink);
+      background: var(--surface-soft);
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 18px 56px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #07394e 0%, #0b6282 58%, #148cb3 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 36px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      line-height: 1.15;
+      margin-bottom: 12px;
+      max-width: 22ch;
+    }
+
+    .hero p {
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 58ch;
+      font-size: 1.02rem;
+      margin-bottom: 22px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 18px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.18s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-accent:hover {
+      background: #b45309;
+    }
+
+    .btn-light {
+      background: #fff;
+      color: var(--primary-dark);
+    }
+
+    .btn-light:hover {
+      background: #eef7fb;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary-dark);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-soft);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.85rem;
+      border-radius: 10px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 4px 14px rgba(12, 35, 52, 0.04);
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stat-value {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 4px;
+    }
+
+    .stat-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .section-head h2 {
+      font-size: 1.5rem;
+      color: var(--primary-dark);
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .search-input,
+    .select-input,
+    .text-input {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.94rem;
+      color: var(--ink);
+      width: 100%;
+    }
+
+    .search-input {
+      flex: 1 1 230px;
+      width: auto;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .fish-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 16px;
+    }
+
+    .fish-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 4px 16px rgba(12, 35, 52, 0.04);
+    }
+
+    .fish-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .fish-emoji {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--primary-light);
+      display: grid;
+      place-items: center;
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .badge-mar {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .badge-rio {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .fish-name {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-top: 8px;
+    }
+
+    .fish-sci {
+      font-size: 0.84rem;
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    .fish-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .fish-meta {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .fish-meta strong {
+      color: var(--primary-dark);
+    }
+
+    .catch-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 6px 18px rgba(12, 35, 52, 0.05);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    textarea.text-input {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .result-box {
+      border-radius: var(--radius);
+      padding: 22px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+
+    .result-box.new-record {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: #f59e0b;
+    }
+
+    .result-box.normal-catch {
+      background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
+      border-color: #14b8a6;
+    }
+
+    .result-status {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .result-box.new-record .result-status {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .result-box.normal-catch .result-status {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .result-fish-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .result-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .metric-box {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(12, 35, 52, 0.08);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .metric-box span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .metric-box strong {
+      font-size: 1.3rem;
+      color: var(--primary-dark);
+    }
+
+    .notebook-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .catch-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .catch-main {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .catch-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--primary-light);
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+    }
+
+    .catch-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .record-pill {
+      background: var(--accent-light);
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .catch-sub {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .catch-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .catch-weight {
+      text-align: right;
+    }
+
+    .catch-weight strong {
+      display: block;
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+    }
+
+    .catch-weight span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 820px) {
+      .catch-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .hero {
+        padding: 26px 20px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .catch-right {
+        width: 100%;
+        justify-content: space-between;
+        border-top: 1px solid var(--border);
+        padding-top: 10px;
+      }
+
+      .catch-weight {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" onclick="showSection('portada')">
+        <span class="brand-badge">🎣</span>
+        <span>PescaEspaña</span>
+      </div>
+      <nav class="nav" aria-label="Navegación principal">
+        <button class="nav-btn active" type="button" data-section="portada" onclick="showSection('portada')">Portada</button>
+        <button class="nav-btn" type="button" data-section="peces" onclick="showSection('peces')">Peces</button>
+        <button class="nav-btn" type="button" data-section="pescar" onclick="showSection('pescar')">Pescar</button>
+        <button class="nav-btn" type="button" data-section="cuaderno" onclick="showSection('cuaderno')">Cuaderno</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="sec-portada">
+      <div class="hero">
+        <span class="hero-tag">🇪🇸 Costa, rías y embalses de España</span>
+        <h1>Tu cuaderno de pesca y récords en un solo lugar</h1>
+        <p>
+          Explora los peces más habituales de España, anota cada captura al instante y comprueba
+          en el acto el pez pescado, su peso y tu récord personal de esa especie.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-light" type="button" onclick="showSection('peces')">Ver peces de España</button>
+          <button class="btn btn-accent" type="button" onclick="showSection('pescar')">Registrar una captura</button>
+          <button class="btn btn-ghost" type="button" onclick="showSection('cuaderno')">Abrir cuaderno</button>
+        </div>
+      </div>
+
+      <div class="stats-grid" id="portada-stats"></div>
+
+      <div class="section-head">
+        <div>
+          <h2>Peces destacados</h2>
+          <p>Elige una especie para pasar directo al registro de pesca.</p>
+        </div>
+        <button class="btn btn-outline btn-sm" type="button" onclick="showSection('peces')">Ver todos los peces</button>
+      </div>
+      <div class="fish-grid" id="portada-featured"></div>
+    </section>
+
+    <section id="sec-peces" class="hidden">
+      <div class="section-head">
+        <div>
+          <h2>Peces de España</h2>
+          <p>Especies de agua salada y agua dulce con su zona habitual y tu mejor marca registrada.</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <input
+          type="search"
+          id="fish-search"
+          class="search-input"
+          placeholder="Buscar pez por nombre o zona (ej. lubina, trucha, Ebro)..."
+          oninput="renderFishCatalog()"
+        />
+        <div class="filter-pills">
+          <button class="pill active" type="button" data-filter="todos" onclick="setFishFilter('todos', this)">Todos</button>
+          <button class="pill" type="button" data-filter="Mar" onclick="setFishFilter('Mar', this)">Mar</button>
+          <button class="pill" type="button" data-filter="Río y embalse" onclick="setFishFilter('Río y embalse', this)">Río y embalse</button>
+        </div>
+      </div>
+
+      <div class="fish-grid" id="fish-catalog"></div>
+    </section>
+
+    <section id="sec-pescar" class="hidden">
+      <div class="section-head">
+        <div>
+          <h2>Pescar y comprobar récord</h2>
+          <p>Al guardar la captura verás qué pez has pescado, su peso y tu récord de esa especie.</p>
+        </div>
+      </div>
+
+      <div class="catch-layout">
+        <div class="card">
+          <form id="catch-form" class="form-grid" onsubmit="handleCatchSubmit(event)">
+            <div class="form-group full">
+              <label for="catch-fish">Pez pescado</label>
+              <select id="catch-fish" class="select-input" required onchange="updateSelectedFishPreview()"></select>
+            </div>
+
+            <div class="form-group">
+              <label for="catch-weight">Peso (kg)</label>
+              <input
+                type="number"
+                id="catch-weight"
+                class="text-input"
+                step="0.01"
+                min="0.01"
+                max="500"
+                placeholder="Ej. 2.45"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="catch-length">Longitud (cm, opcional)</label>
+              <input
+                type="number"
+                id="catch-length"
+                class="text-input"
+                step="0.5"
+                min="1"
+                max="400"
+                placeholder="Ej. 58"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="catch-location">Lugar / zona</label>
+              <input
+                type="text"
+                id="catch-location"
+                class="text-input"
+                placeholder="Ej. Ría de Vigo, Delta del Ebro..."
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="catch-date">Fecha</label>
+              <input type="date" id="catch-date" class="text-input" required />
+            </div>
+
+            <div class="form-group full">
+              <label for="catch-notes">Notas (cebo, señuelo, marea...)</label>
+              <textarea
+                id="catch-notes"
+                class="text-input"
+                placeholder="Ej. Picada al amanecer con vinilo blanco..."
+              ></textarea>
+            </div>
+
+            <div class="form-group full">
+              <button type="submit" class="btn btn-primary">Guardar captura en el cuaderno</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="catch-feedback" class="result-box"></div>
+      </div>
+    </section>
+
+    <section id="sec-cuaderno" class="hidden">
+      <div class="section-head">
+        <div>
+          <h2>Cuaderno de capturas</h2>
+          <p>Todos los peces que has pescado quedan guardados aquí con su peso y tus récords.</p>
+        </div>
+        <button class="btn btn-primary btn-sm" type="button" onclick="showSection('pescar')">+ Nueva captura</button>
+      </div>
+
+      <div class="toolbar">
+        <select id="notebook-filter" class="select-input" style="max-width:260px;" onchange="renderNotebook()">
+          <option value="todos">Todos los peces</option>
+        </select>
+      </div>
+
+      <div class="notebook-list" id="notebook-list"></div>
+    </section>
+  </main>
+
+  <script>
+    const FISH_SPECIES = [
+      {
+        id: "lubina",
+        name: "Lubina",
+        scientific: "Dicentrarchus labrax",
+        habitat: "Mar",
+        emoji: "🐟",
+        zones: "Cantábrico, Atlántico y Mediterráneo",
+        description: "Depredador costero muy buscado a spinning, surfcasting o vivo en zonas de rompiente y rías."
+      },
+      {
+        id: "dorada",
+        name: "Dorada",
+        scientific: "Sparus aurata",
+        habitat: "Mar",
+        emoji: "🐠",
+        zones: "Mediterráneo, Golfo de Cádiz y costa atlántica",
+        description: "Inconfundible por su franja dorada entre los ojos; muy apreciada en playas, espigones y esteros."
+      },
+      {
+        id: "sargo",
+        name: "Sargo",
+        scientific: "Diplodus sargus",
+        habitat: "Mar",
+        emoji: "🐡",
+        zones: "Acantilados, rocas y costas de toda España",
+        description: "Habitual en fondos rocosos y espigones, con picadas rápidas y gran pelea en aguas movidas."
+      },
+      {
+        id: "denton",
+        name: "Dentón",
+        scientific: "Dentex dentex",
+        habitat: "Mar",
+        emoji: "🦈",
+        zones: "Mediterráneo, Baleares y sur peninsular",
+        description: "Potente depredador de fondos rocosos con mandíbula armada de caninos y carreras contundentes."
+      },
+      {
+        id: "bonito",
+        name: "Bonito del norte",
+        scientific: "Thunnus alalunga",
+        habitat: "Mar",
+        emoji: "🐟",
+        zones: "Cantábrico y aguas abiertas",
+        description: "Pelágico migrador de aletas pectorales largas, protagonista del curricán y la pesca de verano."
+      },
+      {
+        id: "trucha",
+        name: "Trucha común",
+        scientific: "Salmo trutta",
+        habitat: "Río y embalse",
+        emoji: "🐟",
+        zones: "Ríos de montaña y tramos altos de España",
+        description: "Especie emblemática de aguas frías y limpias, muy codiciada a mosca, cucharilla o minnow."
+      },
+      {
+        id: "black-bass",
+        name: "Black bass",
+        scientific: "Micropterus salmoides",
+        habitat: "Río y embalse",
+        emoji: "🐟",
+        zones: "Embalses de Extremadura, Castilla-La Mancha y Andalucía",
+        description: "Deportiva por excelencia en aguas continentales, con ataques explosivos a señuelos de superficie y vinilos."
+      },
+      {
+        id: "lucio",
+        name: "Lucio",
+        scientific: "Esox lucius",
+        habitat: "Río y embalse",
+        emoji: "🐟",
+        zones: "Embalses y remansos de la cuenca del Ebro y Duero",
+        description: "Cazador de emboscada de cuerpo alargado y boca de pato, activo entre vegetación y zonas someras."
+      },
+      {
+        id: "barbo",
+        name: "Barbo",
+        scientific: "Luciobarbus spp.",
+        habitat: "Río y embalse",
+        emoji: "🐟",
+        zones: "Ríos y embalses de la península Ibérica",
+        description: "De fondo y corrientes, conocido por sus potentes embestidas al sentirse clavado."
+      },
+      {
+        id: "carpa",
+        name: "Carpa",
+        scientific: "Cyprinus carpio",
+        habitat: "Río y embalse",
+        emoji: "🐟",
+        zones: "Embalses, tablas fluviales y canales",
+        description: "Muy extendida en aguas tranquilas y embalses, habitual en cebados y pesca de fondo."
+      }
+    ];
+
+    const STORAGE_KEY = "pescaespana_cuaderno_v1";
+    let memoryCatches = [];
+    let currentFishFilter = "todos";
+
+    function loadCatches() {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (!raw) return memoryCatches;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          memoryCatches = parsed;
+          return parsed;
+        }
+        return memoryCatches;
+      } catch (err) {
+        return memoryCatches;
+      }
+    }
+
+    function saveCatches(list) {
+      memoryCatches = list;
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch (err) {
+        // Si el navegador bloquea localStorage (por ejemplo en algunos contextos file://), continúa en memoria
+      }
+    }
+
+    let catches = loadCatches();
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function getFishById(id) {
+      return FISH_SPECIES.find((f) => f.id === id) || FISH_SPECIES[0];
+    }
+
+    function getSpeciesRecord(fishId) {
+      const list = catches.filter((c) => c.fishId === fishId);
+      if (list.length === 0) return null;
+      return list.reduce((max, item) => (Number(item.weight) > Number(max.weight) ? item : max), list[0]);
+    }
+
+    function formatWeight(kg) {
+      const num = Number(kg);
+      if (Number.isNaN(num)) return "0.00 kg";
+      return `${num.toFixed(2)} kg`;
+    }
+
+    function getTodayISO() {
+      const now = new Date();
+      const offset = now.getTimezoneOffset();
+      const local = new Date(now.getTime() - offset * 60000);
+      return local.toISOString().slice(0, 10);
+    }
+
+    function showSection(sectionName) {
+      const sections = ["portada", "peces", "pescar", "cuaderno"];
+      sections.forEach((sec) => {
+        const el = document.getElementById(`sec-${sec}`);
+        if (el) el.classList.toggle("hidden", sec !== sectionName);
+      });
+
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.section === sectionName);
+      });
+
+      if (sectionName === "portada") renderPortada();
+      if (sectionName === "peces") renderFishCatalog();
+      if (sectionName === "pescar") updateSelectedFishPreview();
+      if (sectionName === "cuaderno") {
+        populateNotebookFilter();
+        renderNotebook();
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderPortada() {
+      const totalCatches = catches.length;
+      const speciesCount = new Set(catches.map((c) => c.fishId)).size;
+      const heaviest =
+        totalCatches > 0
+          ? catches.reduce((best, item) => (Number(item.weight) > Number(best.weight) ? item : best), catches[0])
+          : null;
+
+      document.getElementById("portada-stats").innerHTML = `
+        <div class="stat-card">
+          <div class="stat-label">Capturas en cuaderno</div>
+          <div class="stat-value">${totalCatches}</div>
+          <div class="stat-sub">Guardadas en tu navegador</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Especies distintas</div>
+          <div class="stat-value">${speciesCount} / ${FISH_SPECIES.length}</div>
+          <div class="stat-sub">Peces registrados de España</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Mayor captura</div>
+          <div class="stat-value">${heaviest ? formatWeight(heaviest.weight) : "—"}</div>
+          <div class="stat-sub">${heaviest ? escapeHtml(getFishById(heaviest.fishId).name) : "Registra tu primer pez"}</div>
+        </div>
+      `;
+
+      const featuredIds = ["lubina", "dorada", "trucha", "black-bass"];
+      const featuredFish = FISH_SPECIES.filter((f) => featuredIds.includes(f.id));
+      document.getElementById("portada-featured").innerHTML = featuredFish
+        .map((fish) => renderFishCardHTML(fish))
+        .join("");
+    }
+
+    function setFishFilter(filter, btnElement) {
+      currentFishFilter = filter;
+      document.querySelectorAll(".pill").forEach((p) => p.classList.remove("active"));
+      if (btnElement) btnElement.classList.add("active");
+      renderFishCatalog();
+    }
+
+    function renderFishCardHTML(fish) {
+      const record = getSpeciesRecord(fish.id);
+      const badgeClass = fish.habitat === "Mar" ? "badge-mar" : "badge-rio";
+      return `
+        <article class="fish-card">
+          <div>
+            <div class="fish-top">
+              <div class="fish-emoji" aria-hidden="true">${fish.emoji}</div>
+              <span class="badge ${badgeClass}">${escapeHtml(fish.habitat)}</span>
+            </div>
+            <h3 class="fish-name">${escapeHtml(fish.name)}</h3>
+            <div class="fish-sci">${escapeHtml(fish.scientific)} · ${escapeHtml(fish.zones)}</div>
+            <p class="fish-desc">${escapeHtml(fish.description)}</p>
+          </div>
+          <div>
+            <div class="fish-meta" style="margin-bottom:10px;">
+              <span>Tu récord:</span>
+              <strong>${record ? formatWeight(record.weight) : "Sin récord aún"}</strong>
+            </div>
+            <button class="btn btn-primary btn-sm" type="button" style="width:100%;" onclick="startFishingSpecies('${fish.id}')">
+              Pescar ${escapeHtml(fish.name)}
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderFishCatalog() {
+      const query = document.getElementById("fish-search").value.trim().toLowerCase();
+      const filtered = FISH_SPECIES.filter((fish) => {
+        const matchesHabitat = currentFishFilter === "todos" || fish.habitat === currentFishFilter;
+        const matchesText =
+          !query ||
+          fish.name.toLowerCase().includes(query) ||
+          fish.scientific.toLowerCase().includes(query) ||
+          fish.zones.toLowerCase().includes(query);
+        return matchesHabitat && matchesText;
+      });
+
+      const container = document.getElementById("fish-catalog");
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-state">No se han encontrado peces con ese filtro.</div>`;
+        return;
+      }
+      container.innerHTML = filtered.map((fish) => renderFishCardHTML(fish)).join("");
+    }
+
+    function populateFishSelect() {
+      const select = document.getElementById("catch-fish");
+      select.innerHTML = FISH_SPECIES.map(
+        (fish) => `<option value="${fish.id}">${escapeHtml(fish.name)} (${escapeHtml(fish.habitat)})</option>`
+      ).join("");
+    }
+
+    function startFishingSpecies(fishId) {
+      document.getElementById("catch-fish").value = fishId;
+      showSection("pescar");
+      updateSelectedFishPreview();
+    }
+
+    function updateSelectedFishPreview() {
+      const fishId = document.getElementById("catch-fish").value;
+      const fish = getFishById(fishId);
+      const count = catches.filter((c) => c.fishId === fish.id).length;
+      const record = getSpeciesRecord(fish.id);
+
+      const box = document.getElementById("catch-feedback");
+      box.className = "result-box";
+
+      const badgeClass = fish.habitat === "Mar" ? "badge-mar" : "badge-rio";
+      box.innerHTML = `
+        <span class="badge ${badgeClass}">${escapeHtml(fish.habitat)}</span>
+        <h3 class="result-fish-title" style="margin-top:8px;">${fish.emoji} ${escapeHtml(fish.name)}</h3>
+        <p class="catch-sub">${escapeHtml(fish.scientific)} · ${escapeHtml(fish.zones)}</p>
+        <p class="fish-desc" style="margin-top:10px;">${escapeHtml(fish.description)}</p>
+        <div class="result-metrics">
+          <div class="metric-box">
+            <span>Tu récord de ${escapeHtml(fish.name)}</span>
+            <strong>${record ? formatWeight(record.weight) : "Sin récord"}</strong>
+          </div>
+          <div class="metric-box">
+            <span>Veces pescado</span>
+            <strong>${count}</strong>
+          </div>
+        </div>
+        <p class="catch-sub">
+          Anota el peso y pulsa <strong>Guardar captura en el cuaderno</strong> para ver al momento tu pez, su peso y tu récord.
+        </p>
+      `;
+    }
+
+    function handleCatchSubmit(event) {
+      event.preventDefault();
+
+      const fishId = document.getElementById("catch-fish").value;
+      const weight = parseFloat(document.getElementById("catch-weight").value);
+      const lengthVal = document.getElementById("catch-length").value;
+      const length = lengthVal ? parseFloat(lengthVal) : null;
+      const location = document.getElementById("catch-location").value.trim() || "España";
+      const date = document.getElementById("catch-date").value || getTodayISO();
+      const notes = document.getElementById("catch-notes").value.trim();
+
+      if (!fishId || Number.isNaN(weight) || weight <= 0) return;
+
+      const fish = getFishById(fishId);
+      const previousRecord = getSpeciesRecord(fishId);
+      const prevMaxWeight = previousRecord ? Number(previousRecord.weight) : 0;
+      const isNewRecord = weight > prevMaxWeight;
+
+      const newCatch = {
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        fishId,
+        weight,
+        length,
+        location,
+        date,
+        notes
+      };
+
+      catches.unshift(newCatch);
+      saveCatches(catches);
+      renderPortada();
+
+      const currentRecord = getSpeciesRecord(fishId);
+      const box = document.getElementById("catch-feedback");
+      box.className = `result-box ${isNewRecord ? "new-record" : "normal-catch"}`;
+
+      box.innerHTML = `
+        <span class="result-status">${isNewRecord ? "🏆 ¡Nuevo récord personal!" : "✅ Captura guardada"}</span>
+        <h3 class="result-fish-title">${fish.emoji} Has pescado: ${escapeHtml(fish.name)}</h3>
+        <p class="catch-sub">${escapeHtml(location)} · ${escapeHtml(date)}</p>
+
+        <div class="result-metrics">
+          <div class="metric-box">
+            <span>Peso de esta captura</span>
+            <strong>${formatWeight(weight)}</strong>
+          </div>
+          <div class="metric-box">
+            <span>Tu récord de ${escapeHtml(fish.name)}</span>
+            <strong>${formatWeight(currentRecord.weight)}</strong>
+          </div>
+        </div>
+
+        <p style="font-size:0.93rem; margin-bottom:14px;">
+          ${
+            isNewRecord
+              ? `Has superado tu marca anterior de <strong>${escapeHtml(fish.name)}</strong> (${
+                  prevMaxWeight > 0 ? formatWeight(prevMaxWeight) : "primera captura"
+                }) y ya está anotado en tu cuaderno.`
+              : `Tu récord de <strong>${escapeHtml(fish.name)}</strong> sigue en <strong>${formatWeight(
+                  currentRecord.weight
+                )}</strong>. Esta captura ya queda guardada en tu cuaderno.`
+          }
+        </p>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="showSection('cuaderno')">Ver en el cuaderno</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="resetCatchForm()">Pescar otro</button>
+        </div>
+      `;
+
+      document.getElementById("catch-weight").value = "";
+      document.getElementById("catch-length").value = "";
+      document.getElementById("catch-notes").value = "";
+    }
+
+    function resetCatchForm() {
+      document.getElementById("catch-weight").focus();
+      updateSelectedFishPreview();
+    }
+
+    function populateNotebookFilter() {
+      const select = document.getElementById("notebook-filter");
+      const currentValue = select.value;
+      const options = [`<option value="todos">Todos los peces</option>`];
+      FISH_SPECIES.forEach((fish) => {
+        options.push(`<option value="${fish.id}">${escapeHtml(fish.name)}</option>`);
+      });
+      select.innerHTML = options.join("");
+      if ([...select.options].some((o) => o.value === currentValue)) {
+        select.value = currentValue;
+      }
+    }
+
+    function deleteCatch(id) {
+      catches = catches.filter((c) => c.id !== id);
+      saveCatches(catches);
+      renderNotebook();
+      renderPortada();
+    }
+
+    function renderNotebook() {
+      const filterId = document.getElementById("notebook-filter").value;
+      const list = catches.filter((c) => filterId === "todos" || c.fishId === filterId);
+      const container = document.getElementById("notebook-list");
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <p style="font-weight:700; margin-bottom:8px;">Aún no hay capturas en el cuaderno</p>
+            <p style="margin-bottom:16px;">Registra un pez para verlo aquí junto a su peso y tus récords.</p>
+            <button class="btn btn-primary btn-sm" type="button" onclick="showSection('pescar')">Registrar captura</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = list
+        .map((item) => {
+          const fish = getFishById(item.fishId);
+          const record = getSpeciesRecord(item.fishId);
+          const isRecord = record && record.id === item.id;
+
+          return `
+            <article class="catch-item">
+              <div class="catch-main">
+                <div class="catch-icon" aria-hidden="true">${fish.emoji}</div>
+                <div>
+                  <div class="catch-title">
+                    <span>${escapeHtml(fish.name)}</span>
+                    ${isRecord ? `<span class="record-pill">🏆 Récord de ${escapeHtml(fish.name)}</span>` : ""}
+                  </div>
+                  <div class="catch-sub">
+                    ${escapeHtml(item.location)} · ${escapeHtml(item.date)}${
+            item.length ? ` · ${escapeHtml(item.length)} cm` : ""
+          }
+                  </div>
+                  ${item.notes ? `<div class="catch-sub" style="margin-top:4px;">${escapeHtml(item.notes)}</div>` : ""}
+                </div>
+              </div>
+              <div class="catch-right">
+                <div class="catch-weight">
+                  <strong>${formatWeight(item.weight)}</strong>
+                  <span>Récord: ${record ? formatWeight(record.weight) : formatWeight(item.weight)}</span>
+                </div>
+                <button class="btn btn-outline btn-sm" type="button" onclick="deleteCatch('${escapeHtml(item.id)}')">Borrar</button>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function init() {
+      document.getElementById("catch-date").value = getTodayISO();
+      populateFishSelect();
+      populateNotebookFilter();
+      renderPortada();
+      renderFishCatalog();
+      updateSelectedFishPreview();
+    }
+
+    document.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
